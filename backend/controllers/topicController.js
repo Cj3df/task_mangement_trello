@@ -1,0 +1,81 @@
+const Topic = require("../models/Topic");
+
+// Get all topics
+const getTopics = async (req, res) => {
+  try {
+    const { view, status, from, to, assigner } = req.query;
+    let query = {};
+
+    if (view === "assignedToMe") {
+      query.assignTo = req.user.id;
+    } else if (view === "assignedByMe") {
+      query.assignBy = req.user.id;
+    } else {
+      return res.status(400).json({ msg: "Invalid view" });
+    }
+
+    if (status) {
+      query.status = status;
+    }
+
+    if (from && to) {
+      query.startDate = { $gte: new Date(from), $lte: new Date(to) };
+    }
+
+    if (assigner) {
+      query.assignBy = assigner;
+    }
+
+    const topics = await Topic.find(query)
+      .populate("assignTo", "name")
+      .populate("assignBy", "name");
+    res.json(topics);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).json({ msg: "Server Error" });
+  }
+};
+
+// Create a topic
+const createTopic = async (req, res) => {
+  const { topicName, assignTo, deadline } = req.body;
+  try {
+    const newTopic = new Topic({
+      topicName,
+      assignTo,
+      deadline,
+      assignBy: req.user.id,
+    });
+    const topic = await newTopic.save();
+    res.json(topic);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).json({ msg: "Server Error" });
+  }
+};
+
+// Delete a topic
+const deleteTopic = async (req, res) => {
+  try {
+    let topic = await Topic.findById(req.params.id);
+    if (!topic) {
+      return res.status(404).json({ msg: "Topic not found" });
+    }
+
+    if (topic.assignBy.toString() !== req.user.id) {
+      return res.status(401).json({ msg: "User not authorized" });
+    }
+    await Topic.findByIdAndDelete(req.params.id);
+    res.json({ msg: "Topic removed" });
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).json({ msg: "Server Error" });
+  }
+};
+
+module.exports = {
+  getTopics,
+  createTopic,
+  // updateTopic,
+  deleteTopic,
+};

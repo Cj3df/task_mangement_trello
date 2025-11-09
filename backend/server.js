@@ -15,7 +15,8 @@ mongoose
   .catch((err) => console.log(err));
 
 app.use('/api/auth', require('./routes/auth'));
-app.use('/api/tasks', require('./routes/tasks'));
+app.use('/api/topics', require('./routes/topics'));
+app.use('/api/subtopics', require('./routes/subtopics'));
 app.use('/api/users', require('./routes/users'));
 
 const port = 5000;

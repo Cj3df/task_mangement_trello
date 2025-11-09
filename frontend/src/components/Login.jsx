@@ -40,6 +40,7 @@ const Login = () => {
           required
         />
         <button type="submit">Login</button>
+        <button type="button" onClick={() => navigate('/signup')}>Signup</button>
       </form>
     </div>
   );

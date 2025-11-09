@@ -1,23 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import TaskItem from './TaskItem';
 
-const TaskList = ({ tasks, fetchTasks }) => {
+const TaskList = ({ topics, fetchTopics }) => {
+  const [expandedTopic, setExpandedTopic] = useState(null);
+
+  const handleTopicClick = (topicId) => {
+    if (expandedTopic === topicId) {
+      setExpandedTopic(null);
+    } else {
+      setExpandedTopic(topicId);
+    }
+  };
+
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Task Name</th>
-          <th>Assigned By</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        {tasks.map((task) => (
-          <TaskItem key={task._id} task={task} fetchTasks={fetchTasks} />
-        ))}
-      </tbody>
-    </table>
+    <div className="task-list">
+      {topics.map((topic) => (
+        <TaskItem
+          key={topic._id}
+          topic={topic}
+          fetchTopics={fetchTopics}
+          isExpanded={expandedTopic === topic._id}
+          onTopicClick={handleTopicClick}
+        />
+      ))}
+    </div>
   );
 };
 

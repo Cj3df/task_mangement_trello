@@ -1,9 +1,18 @@
 const express = require('express');
 const router = express.Router();
 const auth = require('../middleware/auth');
-const { getUsers } = require('../controllers/userController');
+const { getUsers, getMe, changePassword, updateTheme } = require('../controllers/userController');
 
 // Get all users
 router.get('/', auth, getUsers);
+
+// Get current user
+router.get('/me', auth, getMe);
+
+// Change password
+router.put('/password', auth, changePassword);
+
+// Update theme
+router.put('/theme', auth, updateTheme);
 
 module.exports = router;
