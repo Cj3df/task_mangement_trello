@@ -2,6 +2,7 @@ const SubTopic = require("../models/SubTopic");
 const Topic = require("../models/Topic");
 
 // Get all sub-topics for a topic
+/*
 const getSubTopics = async (req, res) => {
   try {
     const subTopics = await SubTopic.find({ topic: req.params.topicId });
@@ -11,6 +12,7 @@ const getSubTopics = async (req, res) => {
     res.status(500).json({ msg: "Server Error" });
   }
 };
+*/
 
 // Create a sub-topic
 const createSubTopic = async (req, res) => {
@@ -37,6 +39,7 @@ const createSubTopic = async (req, res) => {
 };
 
 // Update a sub-topic
+/*
 const updateSubTopic = async (req, res) => {
   const { subTopicName, description, status, deadline } = req.body;
   try {
@@ -74,8 +77,10 @@ const updateSubTopic = async (req, res) => {
     res.status(500).json({ msg: "Server Error" });
   }
 };
+*/
 
 // Delete a sub-topic
+/*
 const deleteSubTopic = async (req, res) => {
   try {
     let subTopic = await SubTopic.findById(req.params.id);
@@ -98,10 +103,11 @@ const deleteSubTopic = async (req, res) => {
     res.status(500).json({ msg: "Server Error" });
   }
 };
+*/
 
 module.exports = {
-  getSubTopics,
+  // getSubTopics,
   createSubTopic,
-  updateSubTopic,
-  deleteSubTopic,
+  // updateSubTopic,
+  // deleteSubTopic,
 };

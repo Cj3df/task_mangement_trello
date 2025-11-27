@@ -19,6 +19,15 @@ const UserSchema = new mongoose.Schema({
     enum: ["light", "dark"],
     default: "light",
   },
+}, {
+  toJSON: { virtuals: true },
+  toObject: { virtuals: true }
+});
+
+UserSchema.virtual('tasks', {
+  ref: 'Topic',
+  localField: '_id',
+  foreignField: 'assignTo'
 });
 
 module.exports = mongoose.model("User", UserSchema);

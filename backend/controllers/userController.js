@@ -4,8 +4,30 @@ const bcrypt = require("bcryptjs");
 
 const getUsers = async (req, res) => {
   try {
-    const users = await User.find();
-    res.json(users);
+    // Populate tasks (virtual) and their subtopics (virtual)
+    const users = await User.find()
+      .populate({
+        path: 'tasks',
+        populate: {
+          path: 'subtopics',
+          model: 'SubTopic'
+        }
+      });
+
+    // Format data to match frontend kb.jsx structure
+    const formattedUsers = users.map(user => ({
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      // avatar: user.name ? user.name.substring(0, 2).toUpperCase() : '??',
+      tasks: user.tasks ? user.tasks.map(task => ({
+        id: task._id,
+        title: task.topicName,
+        subtasks: task.subtopics ? task.subtopics.map(sub => sub.subTopicName) : []
+      })) : []
+    }));
+
+    res.json(formattedUsers);
   } catch (err) {
     console.error(err.message);
     res.status(500).json({ msg: "Server Error" });

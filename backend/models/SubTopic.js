@@ -12,7 +12,7 @@ const SubTopicSchema = new mongoose.Schema({
   },
   deadline: {
     type: Date,
-    required: true,
+    required: false,
   },
   topic: {
     type: mongoose.Schema.Types.ObjectId,

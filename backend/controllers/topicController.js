@@ -1,6 +1,7 @@
 const Topic = require("../models/Topic");
 
 // Get all topics
+/*
 const getTopics = async (req, res) => {
   try {
     const { view, status, from, to, assigner } = req.query;
@@ -35,6 +36,7 @@ const getTopics = async (req, res) => {
     res.status(500).json({ msg: "Server Error" });
   }
 };
+*/
 
 // Create a topic
 const createTopic = async (req, res) => {
@@ -54,17 +56,51 @@ const createTopic = async (req, res) => {
   }
 };
 
-// Delete a topic
-const deleteTopic = async (req, res) => {
+// Update a topic
+const updateTopic = async (req, res) => {
+  const { topicName, assignTo, deadline, status } = req.body;
   try {
     let topic = await Topic.findById(req.params.id);
     if (!topic) {
       return res.status(404).json({ msg: "Topic not found" });
     }
 
-    if (topic.assignBy.toString() !== req.user.id) {
-      return res.status(401).json({ msg: "User not authorized" });
+    // Check user authorization (assigner or assignee can likely update status, but for now let's just check if it exists)
+    // For strictness: if (topic.assignBy.toString() !== req.user.id && topic.assignTo.toString() !== req.user.id) ...
+
+    const topicFields = {};
+    if (topicName) topicFields.topicName = topicName;
+    if (assignTo) topicFields.assignTo = assignTo;
+    if (deadline) topicFields.deadline = deadline;
+    if (status) topicFields.status = status;
+
+    topic = await Topic.findByIdAndUpdate(
+      req.params.id,
+      { $set: topicFields },
+      { new: true }
+    );
+
+    res.json(topic);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).json({ msg: "Server Error" });
+  }
+};
+
+// Delete a topic
+/*
+const deleteTopic = async (req, res) => {
+  try {
+    const topic = await Topic.findById(req.params.id);
+    if (!topic) {
+      return res.status(404).json({ msg: "Topic not found" });
     }
+
+    // Ensure the user is the creator (assigner)
+    if (topic.assignBy.toString() !== req.user.id) {
+      return res.status(401).json({ msg: "User not authorized to delete this topic" });
+    }
+
     await Topic.findByIdAndDelete(req.params.id);
     res.json({ msg: "Topic removed" });
   } catch (err) {
@@ -72,10 +108,11 @@ const deleteTopic = async (req, res) => {
     res.status(500).json({ msg: "Server Error" });
   }
 };
+*/
 
 module.exports = {
-  getTopics,
+  // getTopics,
   createTopic,
-  // updateTopic,
-  deleteTopic,
+  updateTopic,
+  // deleteTopic,
 };

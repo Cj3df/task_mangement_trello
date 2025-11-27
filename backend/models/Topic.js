@@ -17,7 +17,7 @@ const TopicSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ["Pending", "Completed"],
+    enum: ["Pending", "In Progress", "Completed"],
     default: "Pending",
   },
 
@@ -27,8 +27,17 @@ const TopicSchema = new mongoose.Schema({
   },
   deadline: {
     type: Date,
-    required: true,
+    required: false,
   },
+}, {
+  toJSON: { virtuals: true }, // Include virtuals when converting to JSON
+  toObject: { virtuals: true } // Include virtuals when converting to Objects
+});
+
+TopicSchema.virtual('subtopics', {
+  ref: 'SubTopic',
+  localField: '_id',
+  foreignField: 'topic'
 });
 
 module.exports = mongoose.model("Topic", TopicSchema);

@@ -1,25 +1,28 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 const Profile = () => {
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmNewPassword, setConfirmNewPassword] = useState('');
-  const [theme, setTheme] = useState('light');
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [theme, setTheme] = useState("light");
 
   useEffect(() => {
     const fetchTheme = async () => {
       try {
-        const token = localStorage.getItem('token');
+        const token = localStorage.getItem("token");
         const config = {
           headers: {
-            'Authorization': `Bearer ${token}`,
+            Authorization: `Bearer ${token}`,   
           },
         };
-        const res = await axios.get('http://localhost:5000/api/users/me', config);
+        const res = await axios.get(
+          "http://localhost:5000/api/users/me",
+          config
+        );
         setTheme(res.data.themePreference);
       } catch (error) {
-        console.error('Error fetching theme:', error);
+        console.error("Error fetching theme:", error);
       }
     };
     fetchTheme();
@@ -28,39 +31,47 @@ const Profile = () => {
   const handlePasswordChange = async (e) => {
     e.preventDefault();
     if (newPassword !== confirmNewPassword) {
-      alert('New passwords do not match');
+      alert("New passwords do not match");
       return;
     }
     try {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem("token");
       const config = {
         headers: {
-          'Authorization': `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
       };
-      await axios.put('http://localhost:5000/api/users/password', { currentPassword, newPassword }, config);
-      alert('Password changed successfully');
-      setCurrentPassword('');
-      setNewPassword('');
-      setConfirmNewPassword('');
+      await axios.put(
+        "http://localhost:5000/api/users/password",
+        { currentPassword, newPassword },
+        config
+      );
+      alert("Password changed successfully");
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmNewPassword("");
     } catch (error) {
-      console.error('Error changing password:', error.response.data);
-      alert('Error changing password');
+      console.error("Error changing password:", error.response.data);
+      alert("Error changing password");
     }
   };
 
   const handleThemeChange = async (newTheme) => {
     try {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem("token");
       const config = {
         headers: {
-          'Authorization': `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
       };
-      await axios.put('http://localhost:5000/api/users/theme', { theme: newTheme }, config);
+      await axios.put(
+        "http://localhost:5000/api/users/theme",
+        { theme: newTheme },
+        config
+      );
       setTheme(newTheme);
     } catch (error) {
-      console.error('Error updating theme:', error);
+      console.error("Error updating theme:", error);
     }
   };
 
@@ -70,7 +81,13 @@ const Profile = () => {
       <div className="theme-switcher">
         {/* <p>change Theme</p> */}
         <label className="switch">
-          <input type='checkbox' checked={theme === 'dark'} onChange={() => handleThemeChange(theme === 'light' ? 'dark' : 'light')} />
+          <input
+            type="checkbox"
+            checked={theme === "dark"}
+            onChange={() =>
+              handleThemeChange(theme === "light" ? "dark" : "light")
+            }
+          />
           <span className="slider round">toggle theme</span>
         </label>
       </div>

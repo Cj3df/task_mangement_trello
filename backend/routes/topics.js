@@ -2,16 +2,16 @@ const express = require("express");
 const router = express.Router();
 const auth = require("../middleware/auth");
 const {
-  getTopics,
+  // getTopics,
   createTopic,
-  //   updateTopic,
-  deleteTopic,
+  updateTopic,
+  // deleteTopic,
 } = require("../controllers/topicController");
 
-router.get("/", auth, getTopics);
+// router.get("/", auth, getTopics);
 router.post("/", auth, createTopic);
-// router.put('/:id', auth, updateTopic);
+router.put('/:id', auth, updateTopic);
 
-router.delete("/:id", auth, deleteTopic);
+// router.delete("/:id", auth, deleteTopic);
 
 module.exports = router;
