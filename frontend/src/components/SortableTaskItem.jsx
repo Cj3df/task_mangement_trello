@@ -32,7 +32,8 @@ const SortableTaskItem = ({
     border: "1px solid #ccc",
     padding: "10px",
     marginBottom: "5px",
-    backgroundColor: "white",
+    backgroundColor: "var(--card-bg)",
+    color: "var(--text-color)",
     cursor: "move",
   };
 
@@ -60,6 +61,7 @@ const SortableTaskItem = ({
               <input
                 type="text"
                 placeholder="New subtask..."
+                className="w-full p-2 mb-2 border rounded bg-white dark:bg-slate-700 text-black dark:text-white border-gray-300 dark:border-slate-600"
                 value={newSubtaskValues[task.id] || ""}
                 onChange={(e) =>
                   setNewSubtaskValues({
@@ -69,10 +71,13 @@ const SortableTaskItem = ({
                 }
                 onKeyDown={(e) =>
                   e.key === "Enter" && handleAddSubtask(task.id, user.id)
-                }         
-                
-              />                      
-              <button onClick={() => handleAddSubtask(task.id, user.id)}>
+                }
+
+              />
+              <button
+                onClick={() => handleAddSubtask(task.id, user.id)}
+                className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-600 dark:hover:bg-slate-500 text-white px-3 py-1 rounded text-sm"
+              >
                 Add
               </button>
             </div>

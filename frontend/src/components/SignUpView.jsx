@@ -19,7 +19,7 @@ const SignUpView = ({ formData, setFormData, handleSignUp, setView }) => (
           required
           type="text"
           className="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
-          placeholder="e.g. John Doe"
+          placeholder="Enter Name"
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
         />
@@ -31,7 +31,7 @@ const SignUpView = ({ formData, setFormData, handleSignUp, setView }) => (
         <input
           type="email"
           className="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
-          placeholder="e.g. john@company.com"
+          placeholder="Enter email"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         />

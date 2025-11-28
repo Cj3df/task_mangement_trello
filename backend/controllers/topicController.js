@@ -1,7 +1,6 @@
 const Topic = require("../models/Topic");
 
 // Get all topics
-/*
 const getTopics = async (req, res) => {
   try {
     const { view, status, from, to, assigner } = req.query;
@@ -12,7 +11,9 @@ const getTopics = async (req, res) => {
     } else if (view === "assignedByMe") {
       query.assignBy = req.user.id;
     } else {
-      return res.status(400).json({ msg: "Invalid view" });
+        // Default to assignedToMe if not specified, or allow fetching all if needed
+        // For now, defaulting to assignedToMe to show "my tasks"
+         query.assignTo = req.user.id;
     }
 
     if (status) {
@@ -36,7 +37,6 @@ const getTopics = async (req, res) => {
     res.status(500).json({ msg: "Server Error" });
   }
 };
-*/
 
 // Create a topic
 const createTopic = async (req, res) => {
@@ -88,7 +88,6 @@ const updateTopic = async (req, res) => {
 };
 
 // Delete a topic
-/*
 const deleteTopic = async (req, res) => {
   try {
     const topic = await Topic.findById(req.params.id);
@@ -108,11 +107,10 @@ const deleteTopic = async (req, res) => {
     res.status(500).json({ msg: "Server Error" });
   }
 };
-*/
 
 module.exports = {
-  // getTopics,
+  getTopics,
   createTopic,
   updateTopic,
-  // deleteTopic,
+  deleteTopic,
 };

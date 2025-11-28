@@ -6,6 +6,7 @@ const Signup = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [age, setAge] = useState("");
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -15,6 +16,7 @@ const Signup = () => {
         name,
         email,
         password,
+        age: age ? parseInt(age) : null,
       });
       if (res.data.token) {
         localStorage.setItem("token", res.data.token);
@@ -36,6 +38,13 @@ const Signup = () => {
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
+        />
+        <input
+          type="number"
+          placeholder="Age"
+          value={age}
+          onChange={(e) => setAge(e.target.value)}
+          min="0"
         />
         <input
           type="email"

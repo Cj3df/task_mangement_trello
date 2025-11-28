@@ -212,20 +212,22 @@ export default function App() {
               onDragEnd={handleDragEnd}
             >
               <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
-                {users.map((user) => (
-                  <UserCard
-                    key={user.id}
-                    user={user}
-                    newTaskValues={newTaskValues}
-                    setNewTaskValues={setNewTaskValues}
-                    handleAddTask={handleAddTask}
-                    newSubtaskValues={newSubtaskValues}
-                    setNewSubtaskValues={setNewSubtaskValues}
-                    handleAddSubtask={handleAddSubtask}
-                    activeTaskForSubtask={activeTaskForSubtask}
-                    setActiveTaskForSubtask={setActiveTaskForSubtask}
-                  />
-                ))}
+                {users
+                  .filter((user) => user.id !== currentUser?._id)
+                  .map((user) => (
+                    <UserCard
+                      key={user.id}
+                      user={user}
+                      newTaskValues={newTaskValues}
+                      setNewTaskValues={setNewTaskValues}
+                      handleAddTask={handleAddTask}
+                      newSubtaskValues={newSubtaskValues}
+                      setNewSubtaskValues={setNewSubtaskValues}
+                      handleAddSubtask={handleAddSubtask}
+                      activeTaskForSubtask={activeTaskForSubtask}
+                      setActiveTaskForSubtask={setActiveTaskForSubtask}
+                    />
+                  ))}
               </div>
             </DndContext>
           </>

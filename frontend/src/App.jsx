@@ -9,6 +9,8 @@ import Dashboard from "./components/Dashboard";
 import Login from "./components/Login";
 import Signup from "./components/Signup";
 import Profile from "./components/Profile";
+import CalendarView from "./components/CalendarView";
+import ForgotPassword from "./components/ForgotPassword";
 import "./App.css";
 
 const App = () => {
@@ -19,6 +21,7 @@ const App = () => {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route
           path="/"
           element={token ? <Dashboard /> : <Navigate to="/login" />}
@@ -26,6 +29,10 @@ const App = () => {
         <Route
           path="/profile"
           element={token ? <Profile /> : <Navigate to="/login" />}
+        />
+        <Route
+          path="/calendar"
+          element={token ? <CalendarView /> : <Navigate to="/login" />}
         />
       </Routes>
     </Router>

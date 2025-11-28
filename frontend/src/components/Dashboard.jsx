@@ -1,5 +1,5 @@
 import React from "react";
-import KanbanBoard from "./kb";
+import KanbanBoard from "./Home";
 
 const Dashboard = () => {
   return <KanbanBoard />;

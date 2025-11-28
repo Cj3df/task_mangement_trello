@@ -18,6 +18,7 @@ const getUsers = async (req, res) => {
     const formattedUsers = users.map(user => ({
       id: user._id,
       name: user.name,
+      age: user.age,
       email: user.email,
       // avatar: user.name ? user.name.substring(0, 2).toUpperCase() : '??',
       tasks: user.tasks ? user.tasks.map(task => ({
@@ -77,9 +78,24 @@ const updateTheme = async (req, res) => {
   }
 };
 
+const updateProfile = async (req, res) => {
+  const { name, age } = req.body;
+  try {
+    const user = await User.findById(req.user.id);
+    if (name) user.name = name;
+    if (age) user.age = age;
+    await user.save();
+    res.json({ msg: "Profile updated", user });
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).json({ msg: "Server Error" });
+  }
+};
+
 module.exports = {
   getUsers,
   getMe,
   changePassword,
   updateTheme,
+  updateProfile,
 };

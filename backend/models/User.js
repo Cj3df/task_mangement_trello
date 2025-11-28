@@ -14,10 +14,25 @@ const UserSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  age: {
+    type: Number,
+  },
   themePreference: {
     type: String,
     enum: ["light", "dark"],
     default: "light",
+  },
+  otp: {
+    type: String,
+  },
+  otpExpires: {
+    type: Date,
+  },
+  resetPasswordOtp: {
+    type: String,
+  },
+  resetPasswordExpires: {
+    type: Date,
   },
 }, {
   toJSON: { virtuals: true },
